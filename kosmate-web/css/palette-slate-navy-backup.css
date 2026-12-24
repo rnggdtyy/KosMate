@@ -1,0 +1,50 @@
+/* =========================================================================
+   BACKUP PALET SEBELUMNYA: SLATE NAVY (LIGHT & DARK MODE)
+   Disimpan tanggal 2026-12-23 agar bisa dikembalikan kapan saja.
+   Hex inti: #111522 · #1E263B · #303D59 · #536684 · #98A9C4 · #DCE3EF
+   ========================================================================= */
+:root {
+  --bg: #F3F6FA;
+  --surface: #FFFFFF;
+  --subtle: #DCE3EF;
+  --text: #111522;
+  --text-2: #303D59;
+  --muted: #536684;
+  --border: rgba(17, 21, 34, 0.10);
+  --border-strong: rgba(17, 21, 34, 0.18);
+  --accent: #303D59;
+  --accent-hover: #1E263B;
+  --accent-tint: rgba(48, 61, 89, 0.10);
+  --accent-fg: #FFFFFF;
+  --danger: #B93A3A;
+  --danger-tint: rgba(185, 58, 58, 0.10);
+  --warning: #B87628;
+  --warning-tint: rgba(184, 118, 40, 0.12);
+  --chart-bar: #303D59;
+  --chart-bar-today: #111522;
+  --chart-track: #DCE3EF;
+  --chart-soft: rgba(48, 61, 89, 0.08);
+}
+
+html.dark {
+  --bg: #111522;
+  --surface: #1E263B;
+  --subtle: #26314A;
+  --text: #DCE3EF;
+  --text-2: #98A9C4;
+  --muted: #7F93B0;
+  --border: rgba(152, 169, 196, 0.14);
+  --border-strong: rgba(152, 169, 196, 0.24);
+  --accent: #98A9C4;
+  --accent-hover: #DCE3EF;
+  --accent-tint: rgba(152, 169, 196, 0.16);
+  --accent-fg: #111522;
+  --danger: #E06C6C;
+  --danger-tint: rgba(224, 108, 108, 0.16);
+  --warning: #E0A358;
+  --warning-tint: rgba(224, 163, 88, 0.16);
+  --chart-bar: #536684;
+  --chart-bar-today: #DCE3EF;
+  --chart-track: #303D59;
+  --chart-soft: rgba(152, 169, 196, 0.12);
+}

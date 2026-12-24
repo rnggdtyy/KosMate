@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KosMate — Buku kas, Safe-to-Spend, pengingat tagihan, token listrik, dan utilitas harian anak kos." />
+  <meta name="theme-color" content="#111522" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <title>KosMate — Buku Kas &amp; Utilitas Pribadi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="css/style.css?v=20261224p" />
+</head>
+<body>
+  <!-- =========================================================================
+       LOGIN & REGISTER SCREEN (EDITORIAL SPLIT BRAND + MINIMAL FORM)
+       ========================================================================= -->
+  <div id="login-screen" class="min-h-screen w-full grid grid-cols-1 lg:grid-cols-12" style="background-color: var(--surface);">
+    <!-- Panel Kiri: Identitas KosMate Slate Navy dengan Garis Geometris -->
+    <section class="auth-brand-panel hidden lg:flex lg:col-span-7 relative overflow-hidden flex-col justify-between p-12 xl:p-16 border-r" style="border-color: var(--border);">
+      <!-- Ornamen Garis Lengkung Geometris Halus -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-80 420 Q 120 260 360 150 Q 520 430 460 940" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.25" />
+        <path d="M-60 490 Q 170 310 430 190 Q 600 470 530 960" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.25" />
+        <path d="M-40 560 Q 220 360 500 230 Q 680 510 600 980" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="1.25" />
+        <path d="M-20 630 Q 270 410 570 270 Q 760 550 670 1000" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1.25" />
+        <path d="M10 700 Q 320 460 640 310 Q 820 590 740 1020" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.25" />
+      </svg>
+
+      <!-- Spacer Atas agar Blok Hero Berada di Titik Optis Tengah -->
+      <div class="relative z-10 h-6"></div>
+
+      <!-- Konten Hero Kiri -->
+      <div class="relative z-10 max-w-[460px] stack-24">
+        <!-- Logomark Geometris KosMate (Opsi 5 - Atap & Pintu Kos) -->
+        <div class="w-12 h-12 rounded-[12px] flex items-center justify-center" style="background-color: rgba(255, 255, 255, 0.14); color: #FFFFFF;">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M14.2 4.6C15.25 3.75 16.75 3.75 17.8 4.6L27.3 12.4C28.06 13.02 28.5 13.96 28.5 15V25C28.5 26.933 26.933 28.5 25 28.5H14V17.5C14 16.3954 13.1046 15.5 12 15.5H10.5C9.39543 15.5 8.5 16.3954 8.5 17.5V28.5H7C5.067 28.5 3.5 26.933 3.5 25V15C3.5 13.96 3.94 13.02 4.7 12.4L14.2 4.6ZM18.2 15.5C17.5373 15.5 17 16.0373 17 16.7V17.3C17 17.9627 17.5373 18.5 18.2 18.5H23.3C23.9627 18.5 24.5 17.9627 24.5 17.3V16.7C24.5 16.0373 23.9627 15.5 23.3 15.5H18.2ZM18.2 21C17.5373 21 17 21.5373 17 22.2V22.8C17 23.4627 17.5373 24 18.2 24H21.8C22.4627 24 23 23.4627 23 22.8V22.2C23 21.5373 22.4627 21 21.8 21H18.2Z"/>
+          </svg>
+        </div>
+
+        <div class="stack-16">
+          <h1 class="text-[44px] xl:text-[52px] font-semibold tracking-tight leading-[1.08] text-white">
+            Halo,<br />KosMate
+          </h1>
+          <p class="text-[15px] leading-relaxed" style="color: rgba(255, 255, 255, 0.82);">
+            Kelola batas aman pengeluaran harian, tagihan rutin, token listrik, stok kamar, dan utilitas kos dalam satu buku kas yang rapi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Footer Kiri -->
+      <div class="relative z-10 text-[13px]" style="color: rgba(255, 255, 255, 0.62);">
+        &copy; 2026 KosMate. Seluruh hak cipta dilindungi.
+      </div>
+    </section>
+
+    <!-- Panel Kanan: Formulir Minimalis Terfokus -->
+    <section class="lg:col-span-5 flex flex-col justify-between min-h-screen p-6 sm:p-10 xl:p-14" style="background-color: var(--surface);">
+      <!-- Header Kanan: Wordmark & Ganti Tema -->
+      <header class="w-full max-w-[360px] mx-auto flex items-center justify-between gap-2">
+        <div class="row-8">
+          <div class="w-7 h-7 rounded-[7px] flex lg:hidden items-center justify-center shrink-0" style="background-color: var(--accent); color: var(--accent-fg);">
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M14.2 4.6C15.25 3.75 16.75 3.75 17.8 4.6L27.3 12.4C28.06 13.02 28.5 13.96 28.5 15V25C28.5 26.933 26.933 28.5 25 28.5H14V17.5C14 16.3954 13.1046 15.5 12 15.5H10.5C9.39543 15.5 8.5 16.3954 8.5 17.5V28.5H7C5.067 28.5 3.5 26.933 3.5 25V15C3.5 13.96 3.94 13.02 4.7 12.4L14.2 4.6ZM18.2 15.5C17.5373 15.5 17 16.0373 17 16.7V17.3C17 17.9627 17.5373 18.5 18.2 18.5H23.3C23.9627 18.5 24.5 17.9627 24.5 17.3V16.7C24.5 16.0373 23.9627 15.5 23.3 15.5H18.2ZM18.2 21C17.5373 21 17 21.5373 17 22.2V22.8C17 23.4627 17.5373 24 18.2 24H21.8C22.4627 24 23 23.4627 23 22.8V22.2C23 21.5373 22.4627 21 21.8 21H18.2Z"/>
+            </svg>
+          </div>
+          <span class="text-[18px] font-semibold tracking-tight">KosMate</span>
+        </div>
+        <button type="button" id="btn-login-theme" onclick="toggleTheme()" class="btn btn-ghost btn-icon" title="Ganti tema terang/gelap" aria-label="Ganti tema">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </header>
+
+      <!-- Blok Formulir Utama -->
+      <div class="w-full max-w-[360px] mx-auto py-8 stack-24">
+        <div class="stack-8">
+          <h2 id="auth-heading" class="text-[26px] font-semibold tracking-tight leading-tight">Selamat datang kembali</h2>
+          <p class="text-[13px] leading-relaxed" style="color: var(--text-2);">
+            <span id="auth-switch-hint">Belum punya akun?</span>
+            <button type="button" id="auth-switch-action" onclick="setAuthMode(authMode === 'login' ? 'register' : 'login')" class="font-semibold underline underline-offset-2 ml-1" style="color: var(--text); background: transparent; border: none; cursor: pointer; padding: 0;">Buat akun baru sekarang</button><span id="auth-switch-tail">, prosesnya kurang dari satu menit.</span>
+          </p>
+        </div>
+
+        <!-- Pesan Validasi Inline -->
+        <div id="auth-error" class="hidden rounded-[10px] p-4 text-[13px]" style="background-color: var(--danger-tint); color: var(--danger);" role="alert"></div>
+
+        <form onsubmit="handleAuthSubmit(event)" class="stack-24" novalidate>
+          <div class="stack-16">
+            <div id="auth-name-wrap" class="hidden">
+              <label for="auth-name" class="sr-only">Nama lengkap</label>
+              <input type="text" id="auth-name" autocomplete="name" placeholder="Nama lengkap" class="auth-underline-input" />
+            </div>
+
+            <div>
+              <label for="auth-email" class="sr-only">Email</label>
+              <input type="email" id="auth-email" autocomplete="email" placeholder="Alamat email" class="auth-underline-input" required />
+            </div>
+
+            <div class="relative flex items-center">
+              <label for="auth-password" class="sr-only">Kata sandi</label>
+              <input type="password" id="auth-password" autocomplete="current-password" placeholder="Kata sandi" class="auth-underline-input pr-12" required />
+              <button type="button" onclick="toggleAuthPassword()" id="btn-toggle-pass" class="btn btn-ghost btn-icon absolute right-0" title="Lihat atau sembunyikan kata sandi" aria-label="Lihat kata sandi">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div id="auth-confirm-wrap" class="hidden">
+              <label for="auth-confirm" class="sr-only">Konfirmasi kata sandi</label>
+              <input type="password" id="auth-confirm" autocomplete="new-password" placeholder="Konfirmasi kata sandi" class="auth-underline-input" />
+            </div>
+          </div>
+
+          <div class="stack-8">
+            <button type="submit" id="auth-submit-btn" class="btn btn-obsidian w-full">
+              Masuk sekarang
+            </button>
+
+            <button type="button" onclick="openGoogleAuthModal()" class="btn btn-secondary w-full">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+              </svg>
+              <span id="btn-google-auth-text">Masuk dengan Google</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="auth-forgot-wrap" class="text-center text-[13px]" style="color: var(--muted);">
+          <span>Lupa kata sandi?</span>
+          <button type="button" onclick="openForgotPasswordModal()" class="font-semibold underline underline-offset-2 ml-1" style="color: var(--text); background: transparent; border: none; cursor: pointer; padding: 0;">Klik di sini</button>
+        </div>
+      </div>
+
+      <!-- Footer Mobile / Spacer Kanan -->
+      <footer class="w-full max-w-[360px] mx-auto text-[12px] text-center lg:text-left" style="color: var(--muted);">
+        <span class="lg:hidden">&copy; 2026 KosMate. Buku kas &amp; utilitas personal.</span>
+      </footer>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       MAIN APPLICATION SHELL (SHOWN AFTER LOGIN)
+       ========================================================================= -->
+  <div id="app-shell" class="min-h-screen hidden w-full">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="mobile-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 z-40 hidden bg-black/40 md:hidden"></div>
+
+    <!-- Clean Open Sidebar (SaasCa-style labeled navigation, full-height sticky on desktop, drawer on mobile) -->
+    <aside id="sidebar" class="sidebar-open fixed md:sticky top-0 left-0 z-50 h-screen shrink-0 flex flex-col -translate-x-full md:translate-x-0">
+      <div class="sidebar-open-top">
+        <button type="button" onclick="navigateTo('ringkasan')" class="sidebar-brand-btn" title="KosMate — Ringkasan">
+          <span class="sidebar-brand-logo">
+            <svg width="19" height="19" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M14.2 4.6C15.25 3.75 16.75 3.75 17.8 4.6L27.3 12.4C28.06 13.02 28.5 13.96 28.5 15V25C28.5 26.933 26.933 28.5 25 28.5H14V17.5C14 16.3954 13.1046 15.5 12 15.5H10.5C9.39543 15.5 8.5 16.3954 8.5 17.5V28.5H7C5.067 28.5 3.5 26.933 3.5 25V15C3.5 13.96 3.94 13.02 4.7 12.4L14.2 4.6ZM18.2 15.5C17.5373 15.5 17 16.0373 17 16.7V17.3C17 17.9627 17.5373 18.5 18.2 18.5H23.3C23.9627 18.5 24.5 17.9627 24.5 17.3V16.7C24.5 16.0373 23.9627 15.5 23.3 15.5H18.2ZM18.2 21C17.5373 21 17 21.5373 17 22.2V22.8C17 23.4627 17.5373 24 18.2 24H21.8C22.4627 24 23 23.4627 23 22.8V22.2C23 21.5373 22.4627 21 21.8 21H18.2Z"/>
+            </svg>
+          </span>
+          <span class="sidebar-brand-name">KosMate</span>
+        </button>
+        <button type="button" onclick="toggleDrawer(false)" class="btn btn-ghost btn-icon md:hidden" aria-label="Tutup menu" style="min-height:40px; width:40px;">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <nav id="sidebar-open-nav" class="sidebar-open-nav" aria-label="Menu utama"></nav>
+
+      <div class="sidebar-open-footer">
+        <button type="button" id="rail-avatar-btn" onclick="navigateTo('profil')" class="sidebar-profile-card" title="Buka profil &amp; pengaturan">
+          <span id="sidebar-user-avatar" class="user-avatar-circle is-sm shrink-0">RP</span>
+          <span class="min-w-0 text-left flex-1">
+            <span id="sidebar-user-name" class="block text-[13px] font-semibold truncate">Rangga Pratama</span>
+            <span id="sidebar-user-email" class="block text-[11px] truncate" style="color: var(--muted);">rangga@kosmate.id</span>
+          </span>
+        </button>
+        <button type="button" onclick="toggleLoginDemo()" class="sidebar-logout-btn" title="Keluar ke halaman login">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Sticky Topbar (min-height 64px, 16px horizontal padding, 8px control gaps) -->
+      <header id="topbar" class="sticky top-0 z-30 min-h-[64px] px-4 py-2 flex flex-wrap items-center justify-between gap-2 border-b" style="background-color: var(--surface); border-color: var(--border);">
+        <div class="row-8 min-w-0">
+          <button id="btn-mobile-menu" onclick="toggleDrawer(true)" class="btn btn-ghost btn-icon md:hidden" aria-label="Buka menu">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <h1 id="page-title" class="text-[16px] font-semibold truncate">Ringkasan</h1>
+        </div>
+
+        <div class="row-8 shrink-0">
+          <button onclick="openCommandPalette()" class="btn btn-secondary hidden md:inline-flex" title="Pencarian cepat (Ctrl K)">
+            <i data-lucide="search" class="w-4 h-4"></i>
+            <span class="font-mono text-[12px]" style="color: var(--muted);">Ctrl K</span>
+          </button>
+
+          <button onclick="openGmailSyncModal()" class="btn btn-secondary" title="Catat otomatis bukti bayar dari Gmail atau tempel manual">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Catat otomatis</span>
+          </button>
+
+          <button onclick="openScannerModal('receipt')" class="btn btn-secondary" title="Scan struk atau meteran AI">
+            <i data-lucide="scan-line" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Scan struk</span>
+          </button>
+
+          <button onclick="openNotifModal()" id="btn-notif" class="btn btn-ghost btn-icon notif-btn-wrap" title="Notifikasi &amp; pengingat" aria-label="Notifikasi">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="notif-badge" class="notif-dot-badge hidden">0</span>
+          </button>
+
+          <button onclick="togglePrivacyBlur()" id="btn-privacy" class="btn btn-ghost btn-icon" title="Sembunyikan nominal">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+          </button>
+
+          <button onclick="toggleTheme()" id="btn-theme" class="btn btn-ghost btn-icon" title="Ganti tema terang/gelap">
+            <i data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+
+          <button onclick="openTxModal()" class="btn btn-primary">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Catat</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content (full-width dense Bento layout with uniform 16px padding) -->
+      <main id="main-content" class="flex-1 w-full min-w-0 p-4 stack-16"></main>
+    </div>
+  </div>
+
+  <!-- Modal Overlay (16px margin/padding) -->
+  <div id="modal-overlay" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/45 overflow-y-auto" onclick="if(event.target===this) closeModal()">
+    <div id="modal-box" class="surface-card w-full max-w-[540px] max-h-[90vh] overflow-y-auto stack-16"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[120] stack-8 max-w-[340px] pointer-events-none"></div>
+
+  <script src="js/supabase-sync.js?v=20261224q"></script>
+  <script src="js/gmail-sync.js?v=20261224p"></script>
+  <script src="js/script.js?v=20261224p"></script>
+</body>
+</html>
