@@ -1000,9 +1000,6 @@ function renderGmailModalContent() {
         </details>
 
         ${!connected ? `
-          <div class="text-[11px] leading-relaxed" style="color: var(--muted);">
-            Info: kalau muncul pesan <em>"belum terverifikasi"</em> dari Google, itu wajar selama masa uji coba — cukup klik <strong>Lanjutkan</strong>. Ragu? Pakai <strong>Tempel manual</strong> dulu aja, nggak perlu sambung akun.
-          </div>
         ` : ''}
         ${!hasClientId && !devConfigured ? `
           <div class="text-[12px]" style="color: var(--muted);">
