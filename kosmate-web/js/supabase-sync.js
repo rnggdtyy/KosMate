@@ -46,6 +46,7 @@ function sanitizeStateForCloud(rawState) {
     if (copy.settings) {
       delete copy.settings.password;
       delete copy.settings.gmailClientId;
+      delete copy.settings.localAvatarData;
     }
     return copy;
   } catch (e) {

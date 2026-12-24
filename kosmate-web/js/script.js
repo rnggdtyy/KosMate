@@ -951,14 +951,64 @@
       return (parts[0] || 'KM').slice(0, 2).toUpperCase();
     }
 
+    function getEffectiveAvatarSrc() {
+      const localPic = state.settings.localAvatarData || '';
+      if (localPic && /^data:image\//i.test(localPic)) return localPic;
+      const pic = state.settings.userAvatar || '';
+      if (pic && /^https?:\/\//i.test(pic)) return pic;
+      return '';
+    }
+
     function renderAvatarContent(el, name) {
       if (!el) return;
-      const pic = state.settings.userAvatar || '';
-      if (pic && /^https?:\/\//i.test(pic)) {
-        el.innerHTML = `<img src="${esc(pic)}" alt="${esc(name)}" referrerpolicy="no-referrer" />`;
+      const src = getEffectiveAvatarSrc();
+      if (src) {
+        el.innerHTML = `<img src="${esc(src)}" alt="${esc(name)}" referrerpolicy="no-referrer" />`;
       } else {
         el.textContent = getUserInitials(name);
       }
+    }
+
+    function handleLocalAvatarUpload(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Pilih file gambar ya (JPG/PNG).', 'warning');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const size = 256;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            state.settings.localAvatarData = canvas.toDataURL('image/jpeg', 0.85);
+            saveState();
+            updateAvatarElements(state.settings.userName || 'Rangga Pratama');
+            showToast('Foto profil web diperbarui (tersimpan di browser ini).');
+            navigateTo('profil');
+          } catch (e) {
+            showToast('Gagal memproses foto.', 'danger');
+          }
+        };
+        img.onerror = () => showToast('Foto tidak bisa dibaca.', 'danger');
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeLocalAvatar() {
+      state.settings.localAvatarData = '';
+      saveState();
+      updateAvatarElements(state.settings.userName || 'Rangga Pratama');
+      showToast('Foto lokal dihapus.');
+      navigateTo('profil');
     }
 
     function updateAvatarElements(name) {
@@ -4073,13 +4123,11 @@
     function saveProfileBasics(e) {
       e.preventDefault();
       const newName = (document.getElementById('pf-name')?.value || '').trim();
-      const newKos = (document.getElementById('pf-kos')?.value || '').trim();
       if (!newName) {
         showToast('Nama tidak boleh kosong.', 'warning');
         return;
       }
       state.settings.userName = newName;
-      state.settings.kosName = newKos;
       saveState();
       applyVisualSettings();
       showToast('Data profil berhasil disimpan.');
@@ -4088,9 +4136,10 @@
 
     function renderProfil(el) {
       const displayName = state.settings.userName || 'Rangga Pratama';
-      const pic = state.settings.userAvatar || '';
-      const avatarHtml = (pic && /^https?:\/\//i.test(pic))
-        ? `<img src="${esc(pic)}" alt="${esc(displayName)}" referrerpolicy="no-referrer" />`
+      const src = getEffectiveAvatarSrc();
+      const hasLocalPic = Boolean(state.settings.localAvatarData && /^data:image\//i.test(state.settings.localAvatarData));
+      const avatarHtml = src
+        ? `<img src="${esc(src)}" alt="${esc(displayName)}" referrerpolicy="no-referrer" />`
         : esc(getUserInitials(displayName));
 
       el.innerHTML = `
@@ -4101,8 +4150,17 @@
               <div class="min-w-0">
                 <h2 class="text-[16px] font-semibold truncate">${esc(displayName)}</h2>
                 <div class="text-[13px] truncate" style="color: var(--muted);">${esc(state.settings.userEmail)}</div>
-                ${state.settings.kosName ? `<div class="text-[12px] mt-0.5 truncate" style="color: var(--text-2);">${esc(state.settings.kosName)}</div>` : ''}
               </div>
+            </div>
+
+            <div class="stack-8 pt-2 border-t" style="border-color: var(--border);">
+              <div class="text-[12px]" style="color: var(--text-2);">Foto profil (khusus di web ini)</div>
+              <input id="pf-avatar-file" type="file" accept="image/*" class="hidden" onchange="if(this.files[0]) handleLocalAvatarUpload(this.files[0])" />
+              <div class="row-8">
+                <button type="button" onclick="document.getElementById('pf-avatar-file').click()" class="btn btn-secondary flex-1">Ubah foto</button>
+                ${hasLocalPic ? `<button type="button" onclick="removeLocalAvatar()" class="btn btn-ghost">Hapus foto</button>` : ''}
+              </div>
+              <p class="text-[11px]" style="color: var(--muted);">Hanya tersimpan di browser ini — nggak ngubah foto akun Google kamu.</p>
             </div>
 
             <form onsubmit="saveProfileBasics(event)" class="stack-8 pt-2 border-t" style="border-color: var(--border);">
@@ -4110,11 +4168,7 @@
                 <label for="pf-name" class="text-[12px]" style="color: var(--text-2);">Nama panggilan / lengkap</label>
                 <input id="pf-name" type="text" value="${esc(displayName)}" placeholder="Misal: Rangga Aditya" class="input-field" required />
               </div>
-              <div class="stack-8">
-                <label for="pf-kos" class="text-[12px]" style="color: var(--text-2);">Nama kos &amp; kamar (opsional)</label>
-                <input id="pf-kos" type="text" value="${esc(state.settings.kosName || '')}" placeholder="Misal: Kos Melati · Kamar 2B" class="input-field" />
-              </div>
-              <button type="submit" class="btn btn-primary w-full">Simpan data diri</button>
+              <button type="submit" class="btn btn-primary w-full">Simpan nama</button>
             </form>
 
             <details class="gmail-more">
